@@ -31,6 +31,7 @@ jobs:
     secrets:
       sonar_token: ${{ secrets.SONAR_TOKEN }}
       test_env_secrets: |
+        MEDIATR_LICENSE_KEY=${{ secrets.MEDIATR_LICENSE_KEY }}
 
   publish:
     needs: build
