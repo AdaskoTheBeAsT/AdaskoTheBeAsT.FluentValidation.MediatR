@@ -106,7 +106,10 @@ public sealed class FluentValidationCollectionStreamPipelineBehaviorTest
     public async Task ShouldProcessCorrectlyWhenNullValidatorUsedAsync()
     {
         // Arrange
-        _validators = new List<IValidator<SampleStreamRequest>> { new NullValidator<SampleStreamRequest>() };
+        _validators =
+        [
+            new NullValidator<SampleStreamRequest>(),
+        ];
         _sut = new FluentValidationCollectionStreamPipelineBehavior<SampleStreamRequest, SampleStreamResponse>(_validators);
         var request = new SampleStreamRequest();
         var cancellationToken = CancellationToken.None;
@@ -141,11 +144,11 @@ public sealed class FluentValidationCollectionStreamPipelineBehaviorTest
     public async Task ShouldReturnErrorsWhenInvalidRequestPassedAsync()
     {
         // Arrange
-        _validators = new List<IValidator<SampleStreamRequest>>
-        {
+        _validators =
+        [
             new SampleStreamRequestIdGreaterThanZeroValidator(),
             new SampleStreamRequestNameNonEmptyValidator(),
-        };
+        ];
         _sut = new FluentValidationCollectionStreamPipelineBehavior<SampleStreamRequest, SampleStreamResponse>(_validators);
         var request = new SampleStreamRequest();
         var cancellationToken = CancellationToken.None;
