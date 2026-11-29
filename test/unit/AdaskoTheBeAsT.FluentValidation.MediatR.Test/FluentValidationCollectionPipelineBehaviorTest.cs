@@ -66,7 +66,11 @@ public sealed class FluentValidationCollectionPipelineBehaviorTest
         _sut = new FluentValidationCollectionPipelineBehavior<SampleRequest, SampleResponse>(_validators);
         var request = new SampleRequest();
         var cancellationToken = CancellationToken.None;
-        static Task<SampleResponse> NextAsync(CancellationToken cancellationToken = default) => Task.FromResult(new SampleResponse { Result = "ok" });
+        static Task<SampleResponse> NextAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(new SampleResponse { Result = "ok" });
+        }
 
         // Act
         var result = await _sut.Handle(
@@ -85,11 +89,18 @@ public sealed class FluentValidationCollectionPipelineBehaviorTest
     public async Task ShouldProcessCorrectlyWhenNullValidatorUsedAsync()
     {
         // Arrange
-        _validators = new List<IValidator<SampleRequest>> { new NullValidator<SampleRequest>() };
+        _validators =
+        [
+            new NullValidator<SampleRequest>(),
+        ];
         _sut = new FluentValidationCollectionPipelineBehavior<SampleRequest, SampleResponse>(_validators);
         var request = new SampleRequest();
         var cancellationToken = CancellationToken.None;
-        static Task<SampleResponse> NextAsync(CancellationToken cancellationToken = default) => Task.FromResult(new SampleResponse { Result = "ok" });
+        static Task<SampleResponse> NextAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(new SampleResponse { Result = "ok" });
+        }
 
         // Act
         var result = await _sut.Handle(
@@ -108,15 +119,19 @@ public sealed class FluentValidationCollectionPipelineBehaviorTest
     public async Task ShouldReturnErrorsWhenInvalidRequestPassedAsync()
     {
         // Arrange
-        _validators = new List<IValidator<SampleRequest>>
-        {
+        _validators =
+        [
             new SampleRequestIdGreaterThanZeroValidator(),
             new SampleRequestNameNonEmptyValidator(),
-        };
+        ];
         _sut = new FluentValidationCollectionPipelineBehavior<SampleRequest, SampleResponse>(_validators);
         var request = new SampleRequest();
         var cancellationToken = CancellationToken.None;
-        static Task<SampleResponse> NextAsync(CancellationToken cancellationToken = default) => Task.FromResult(new SampleResponse { Result = "ok" });
+        static Task<SampleResponse> NextAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(new SampleResponse { Result = "ok" });
+        }
 
         // Act
         Func<Task> func = async () => await _sut.Handle(
